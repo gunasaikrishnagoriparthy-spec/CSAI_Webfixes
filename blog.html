@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https:; base-uri 'self'; form-action 'self' https:; frame-ancestors 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Blog — ControlShift AI</title>
+<meta name="description" content="Practical guides, customer stories and product updates on AI agents, automation and business growth from the ControlShift AI team.">
+<link rel="canonical" href="https://gunasaikrishnagoriparthy-spec.github.io/CSAI_Preview/blog.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Blog — ControlShift AI">
+<meta property="og:description" content="Practical guides, customer stories and product updates on AI agents, automation and business growth from the ControlShift AI team.">
+<meta property="og:url" content="https://gunasaikrishnagoriparthy-spec.github.io/CSAI_Preview/blog.html">
+<meta property="og:image" content="https://gunasaikrishnagoriparthy-spec.github.io/CSAI_Preview/images/hero-dashboard.webp">
+<meta property="og:site_name" content="ControlShift AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Blog — ControlShift AI">
+<meta name="twitter:description" content="Practical guides, customer stories and product updates on AI agents, automation and business growth from the ControlShift AI team.">
+<meta name="twitter:image" content="https://gunasaikrishnagoriparthy-spec.github.io/CSAI_Preview/images/hero-dashboard.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="csai-landing.css">
+<link rel="stylesheet" href="csai-pages.css">
+<style>
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 0;
+}
+.blog-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+}
+.blog-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-pop);
+}
+.blog-thumb {
+  height: 200px;
+  background: var(--accent-soft);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.blog-thumb image-slot { width: 100%; height: 100%; display: block; }
+.blog-thumb:hover image-slot { transform: scale(1.04); transition: transform 0.4s ease; }
+.blog-cat {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent);
+  box-shadow: var(--shadow-card);
+}
+.blog-body {
+  padding: 22px 24px 26px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.blog-meta {
+  font-size: 13px;
+  color: var(--faint);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.blog-meta span::before { content: "·"; margin-right: 12px; }
+.blog-meta span:first-child::before { content: ""; margin-right: 0; }
+.blog-card h3 {
+  font-size: 19px;
+  line-height: 1.3;
+}
+.blog-card p {
+  font-size: 15px;
+  color: var(--muted);
+  margin-top: 10px;
+  flex: 1;
+}
+.blog-card .read-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 18px;
+}
+.blog-card .read-more svg { transition: transform 0.15s ease; }
+.blog-card:hover .read-more svg { transform: translateX(3px); }
+.blog-featured {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+.blog-featured .blog-card { height: 100%; }
+.blog-featured .blog-card:first-child { grid-row: span 1; }
+.blog-featured .blog-thumb { height: 260px; }
+.blog-filter {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+.filter-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  font-family: var(--font-body);
+}
+.filter-btn.active, .filter-btn:hover {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.newsletter-band {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 48px 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+  box-shadow: var(--shadow-card);
+  margin-top: 72px;
+}
+.newsletter-band h3 { font-size: 26px; }
+.newsletter-band p { font-size: 16px; color: var(--muted); margin-top: 8px; }
+.newsletter-form {
+  display: flex;
+  gap: 10px;
+  flex: none;
+}
+.newsletter-form input {
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  padding: 12px 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  outline: none;
+  width: 260px;
+  transition: border-color 0.15s ease;
+}
+.newsletter-form input:focus { border-color: var(--accent); }
+@media (max-width: 960px) {
+  .blog-grid { grid-template-columns: 1fr 1fr; }
+  .blog-featured { grid-template-columns: 1fr; }
+  .newsletter-band { flex-direction: column; padding: 36px 28px; }
+  .newsletter-form { flex-direction: column; width: 100%; }
+  .newsletter-form input { width: 100%; }
+}
+@media (max-width: 600px) {
+  .blog-grid { grid-template-columns: 1fr; }
+}
+</style>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem("csai-theme");
+      var theme = saved || "light";
+      document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {}
+  })();
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gunasaikrishnagoriparthy-spec.github.io/CSAI_Preview/#org","name":"ControlShift AI","alternateName":"CSAI","url":"https://gunasaikrishnagoriparthy-spec.github.io/CSAI_Preview/","logo":"https://gunasaikrishnagoriparthy-spec.github.io/CSAI_Preview/images/hero-dashboard.webp","description":"All-in-one no-code platform for AI Voice, Chat and Avatar agents with built-in CRM and marketing.","foundingDate":"2025","email":"hello@controlshiftai.com","address":{"@type":"PostalAddress","addressLocality":"Sydney","addressRegion":"NSW","addressCountry":"AU"},"sameAs":["https://www.linkedin.com/company/controlshift-ai/","https://instagram.com/controlshiftai","https://facebook.com/controlshiftai","https://x.com/controlshiftai","https://youtube.com/@controlshiftai"]},{"@type":"WebSite","@id":"https://gunasaikrishnagoriparthy-spec.github.io/CSAI_Preview/#website","url":"https://gunasaikrishnagoriparthy-spec.github.io/CSAI_Preview/","name":"ControlShift AI","publisher":{"@id":"https://gunasaikrishnagoriparthy-spec.github.io/CSAI_Preview/#org"}}]}</script>
+</head>
+<body>
+
+<header class="nav" data-screen-label="Nav">
+  <div class="container nav-inner">
+    <a class="logo" href="index.html">
+      <svg class="logo-mark-svg" viewBox="0 0 313.24 359.21" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M39.19,249.68V112.43l118.43-67.42,65.61,36.8-16.87,10.93-50.82-24.54-92.31,53.98-2.75,117.21,50.49,32.2-.23,19.81-71.55-41.73ZM157.49,0L0,89.64v182.54l149.19,87.03,1.2-108.94-50.21-32.03,1.72-73.26,55.4-32.4,51.91,25.05,92.62-55.4L157.49,0Z"></path><path d="M313.24,94.92l-146.37,83.24v111.61l111.2-61.78v24.71l-111.21,65.58v39.92l146.37-85.54v-105.02l-105.5,58.92-.95-31.84,106.46-57.98v-41.83Z"></path></svg><span class="logo-word">CtrlShift<span class="logo-ai">AI</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="agents.html">Agents</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+      </button>
+      <a class="nav-login" href="login.html">Log in</a>
+      <a class="btn btn-primary" href="signup.html">Start free trial</a>
+    </div>
+  </div>
+</header>
+
+<section class="page-hero" data-screen-label="Blog Hero">
+  <div class="hero-bg"></div>
+  <div class="container page-hero-inner">
+    <span class="kicker">Blog</span>
+    <h1>Insights on AI, automation &amp; growth</h1>
+    <p class="lede">Practical guides, product updates and operator stories from the ControlShift AI team.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 40px;" data-screen-label="Blog Articles">
+  <div class="container">
+
+    <!-- Filter tabs -->
+    <div class="blog-filter">
+      <button class="filter-btn active" data-cat="all">All posts</button>
+      <button class="filter-btn" data-cat="guides">Guides</button>
+      <button class="filter-btn" data-cat="product">Product</button>
+      <button class="filter-btn" data-cat="stories">Customer stories</button>
+      <button class="filter-btn" data-cat="ai">AI &amp; Industry</button>
+    </div>
+
+    <!-- Featured row -->
+    <div class="blog-featured">
+      <div class="blog-card" data-cat="guides">
+        <div class="blog-thumb">
+          <span class="blog-cat">Guide</span>
+          <div class="img-ph" style="width:100%;height:100%;;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;background:linear-gradient(135deg,rgba(46,91,255,0.09),rgba(46,91,255,0.03));color:#8B8E9C;font-size:12.5px;font-weight:600;letter-spacing:0.01em;border-radius:0px;overflow:hidden;">Featured article image</div>
+        </div>
+        <div class="blog-body">
+          <div class="blog-meta"><span>June 10, 2026</span><span>8 min read</span></div>
+          <h3>How to build your first AI Voice Agent in under an afternoon</h3>
+          <p>A step-by-step walkthrough — from training your agent on your business knowledge to taking live calls, with no developer required.</p>
+          <span class="read-more">Read article <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span>
+        </div>
+      </div>
+      <div class="blog-card" data-cat="stories">
+        <div class="blog-thumb">
+          <span class="blog-cat">Customer story</span>
+          <div class="img-ph" style="width:100%;height:100%;;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;background:linear-gradient(135deg,rgba(46,91,255,0.09),rgba(46,91,255,0.03));color:#8B8E9C;font-size:12.5px;font-weight:600;letter-spacing:0.01em;border-radius:0px;overflow:hidden;">Customer story image</div>
+        </div>
+        <div class="blog-body">
+          <div class="blog-meta"><span>June 5, 2026</span><span>5 min read</span></div>
+          <h3>How a Sydney real estate agency stopped missing weekend enquiries</h3>
+          <p>When your agent is on the phone at 9pm on a Sunday, buyers don't go to a competitor. One agency's story of adding a Voice Agent before auction season.</p>
+          <span class="read-more">Read article <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Article grid -->
+    <div class="blog-grid" id="blog-grid">
+      <div class="blog-card" data-cat="ai">
+        <div class="blog-thumb">
+          <span class="blog-cat">AI &amp; Industry</span>
+          <div class="img-ph" style="width:100%;height:100%;;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;background:linear-gradient(135deg,rgba(46,91,255,0.09),rgba(46,91,255,0.03));color:#8B8E9C;font-size:12.5px;font-weight:600;letter-spacing:0.01em;border-radius:0px;overflow:hidden;">Article image</div>
+        </div>
+        <div class="blog-body">
+          <div class="blog-meta"><span>June 2, 2026</span><span>6 min read</span></div>
+          <h3>What "agentic AI" actually means for your business</h3>
+          <p>Beyond chatbots — how reasoning agents delegate tasks, handle exceptions and close the loop without a human in every step.</p>
+          <span class="read-more">Read article <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span>
+        </div>
+      </div>
+      <div class="blog-card" data-cat="product">
+        <div class="blog-thumb">
+          <span class="blog-cat">Product</span>
+          <div class="img-ph" style="width:100%;height:100%;;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;background:linear-gradient(135deg,rgba(46,91,255,0.09),rgba(46,91,255,0.03));color:#8B8E9C;font-size:12.5px;font-weight:600;letter-spacing:0.01em;border-radius:0px;overflow:hidden;">Article image</div>
+        </div>
+        <div class="blog-body">
+          <div class="blog-meta"><span>May 28, 2026</span><span>3 min read</span></div>
+          <h3>Introducing AI Avatar: your brand's face on screen, 24/7</h3>
+          <p>Today we're launching the third agent in the CSAI lineup — a lifelike video avatar that handles enquiries and drives lead capture in real time.</p>
+          <span class="read-more">Read article <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span>
+        </div>
+      </div>
+      <div class="blog-card" data-cat="guides">
+        <div class="blog-thumb">
+          <span class="blog-cat">Guide</span>
+          <div class="img-ph" style="width:100%;height:100%;;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;background:linear-gradient(135deg,rgba(46,91,255,0.09),rgba(46,91,255,0.03));color:#8B8E9C;font-size:12.5px;font-weight:600;letter-spacing:0.01em;border-radius:0px;overflow:hidden;">Article image</div>
+        </div>
+        <div class="blog-body">
+          <div class="blog-meta"><span>May 22, 2026</span><span>7 min read</span></div>
+          <h3>5 things to train your Chat Agent on before going live</h3>
+          <p>Your agent is only as good as what you feed it. Here's the knowledge checklist that gets new agents answering accurately from day one.</p>
+          <span class="read-more">Read article <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span>
+        </div>
+      </div>
+      <div class="blog-card" data-cat="stories">
+        <div class="blog-thumb">
+          <span class="blog-cat">Customer story</span>
+          <div class="img-ph" style="width:100%;height:100%;;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;background:linear-gradient(135deg,rgba(46,91,255,0.09),rgba(46,91,255,0.03));color:#8B8E9C;font-size:12.5px;font-weight:600;letter-spacing:0.01em;border-radius:0px;overflow:hidden;">Article image</div>
+        </div>
+        <div class="blog-body">
+          <div class="blog-meta"><span>May 15, 2026</span><span>4 min read</span></div>
+          <h3>A Melbourne physio clinic's 30% booking increase with AI</h3>
+          <p>After-hours patient enquiries were leaking to competitors. Here's how one clinic closed the gap without adding reception staff.</p>
+          <span class="read-more">Read article <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span>
+        </div>
+      </div>
+      <div class="blog-card" data-cat="ai">
+        <div class="blog-thumb">
+          <span class="blog-cat">AI &amp; Industry</span>
+          <div class="img-ph" style="width:100%;height:100%;;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;background:linear-gradient(135deg,rgba(46,91,255,0.09),rgba(46,91,255,0.03));color:#8B8E9C;font-size:12.5px;font-weight:600;letter-spacing:0.01em;border-radius:0px;overflow:hidden;">Article image</div>
+        </div>
+        <div class="blog-body">
+          <div class="blog-meta"><span>May 8, 2026</span><span>9 min read</span></div>
+          <h3>The AI adoption gap: why SMBs are moving faster than enterprise</h3>
+          <p>No legacy systems, no procurement cycles, no six-month pilots. Why small teams are shipping AI faster and what large organisations can learn from them.</p>
+          <span class="read-more">Read article <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span>
+        </div>
+      </div>
+      <div class="blog-card" data-cat="guides">
+        <div class="blog-thumb">
+          <span class="blog-cat">Guide</span>
+          <div class="img-ph" style="width:100%;height:100%;;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;background:linear-gradient(135deg,rgba(46,91,255,0.09),rgba(46,91,255,0.03));color:#8B8E9C;font-size:12.5px;font-weight:600;letter-spacing:0.01em;border-radius:0px;overflow:hidden;">Article image</div>
+        </div>
+        <div class="blog-body">
+          <div class="blog-meta"><span>April 30, 2026</span><span>5 min read</span></div>
+          <h3>Setting up human handoff: when your AI agent should step aside</h3>
+          <p>The best AI agents know their limits. Here's how to configure handoff triggers so complex or sensitive calls reach a real person immediately.</p>
+          <span class="read-more">Read article <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Newsletter -->
+    <div class="newsletter-band">
+      <div>
+        <h3>Stay in the loop</h3>
+        <p>Guides, product updates and operator stories — once a fortnight, no filler.</p>
+      </div>
+      <form class="newsletter-form" onsubmit="event.preventDefault(); this.querySelector('input').value=''; this.querySelector('.btn').textContent='Subscribed ✓';">
+        <input type="email" placeholder="your@email.com" required>
+        <button class="btn btn-primary" type="submit">Subscribe</button>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer" data-screen-label="Footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="index.html">
+          <svg class="logo-mark-svg" viewBox="0 0 313.24 359.21" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M39.19,249.68V112.43l118.43-67.42,65.61,36.8-16.87,10.93-50.82-24.54-92.31,53.98-2.75,117.21,50.49,32.2-.23,19.81-71.55-41.73ZM157.49,0L0,89.64v182.54l149.19,87.03,1.2-108.94-50.21-32.03,1.72-73.26,55.4-32.4,51.91,25.05,92.62-55.4L157.49,0Z"></path><path d="M313.24,94.92l-146.37,83.24v111.61l111.2-61.78v24.71l-111.21,65.58v39.92l146.37-85.54v-105.02l-105.5,58.92-.95-31.84,106.46-57.98v-41.83Z"></path></svg><span class="logo-word">CtrlShift<span class="logo-ai">AI</span></span>
+        </a>
+        <p class="footer-blurb">The all-in-one no-code platform for AI agents, CRM and marketing intelligence. Built in Sydney, Australia.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="agents.html#voice">Voice Agent</a></li>
+          <li><a href="agents.html#chat">Chat Agent</a></li>
+          <li><a href="agents.html#avatar">AI Avatar</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="documentation.html">Documentation</a></li>
+          <li><a href="index.html#pricing">Pricing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacy.html#privacy-policy">Privacy Policy</a></li>
+          <li><a href="privacy.html#cookie-policy">Cookie Policy</a></li>
+          <li><a href="privacy.html#ai-policy">Responsible AI</a></li>
+          <li><a href="privacy.html#acceptable-use">Acceptable Use</a></li>
+          <li><a href="privacy.html#billing">Billing &amp; Refunds</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="partner.html">Partner program</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="brand-guidelines.html">Brand guidelines</a></li>
+          <li><a href="design-language.html">Design language</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ControlShift AI Pty Ltd. All rights reserved.</span>
+      <span>Sydney, NSW · Australia</span>
+    </div>
+  </div>
+</footer>
+<script src="csai-theme.js"></script>
+<script src="csai-cursor.js"></script>
+<script src="csai-reveal.js"></script>
+<script src="csai-cookie.js"></script>
+<script>
+// Blog category filter
+(function () {
+  var btns = document.querySelectorAll(".filter-btn");
+  var cards = document.querySelectorAll("#blog-grid .blog-card");
+  btns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      btns.forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      var cat = btn.getAttribute("data-cat");
+      cards.forEach(function (card) {
+        var show = cat === "all" || card.getAttribute("data-cat") === cat;
+        card.style.display = show ? "" : "none";
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

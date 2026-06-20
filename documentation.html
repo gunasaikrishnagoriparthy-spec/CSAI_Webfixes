@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https:; base-uri 'self'; form-action 'self' https:; frame-ancestors 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Documentation — CtrlShiftAI</title>
+<meta name="description" content="ControlShift AI documentation — set up Voice, Chat and Avatar agents, integrate the CRM and call the API. From sign-up to live agent in under 15 minutes.">
+<link rel="canonical" href="https://gunasaikrishnagoriparthy-spec.github.io/CSAI_Preview/documentation.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Documentation — ControlShift AI">
+<meta property="og:description" content="ControlShift AI documentation — set up Voice, Chat and Avatar agents, integrate the CRM and call the API. From sign-up to live agent in under 15 minutes.">
+<meta property="og:url" content="https://gunasaikrishnagoriparthy-spec.github.io/CSAI_Preview/documentation.html">
+<meta property="og:image" content="https://gunasaikrishnagoriparthy-spec.github.io/CSAI_Preview/images/hero-dashboard.webp">
+<meta property="og:site_name" content="ControlShift AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Documentation — ControlShift AI">
+<meta name="twitter:description" content="ControlShift AI documentation — set up Voice, Chat and Avatar agents, integrate the CRM and call the API. From sign-up to live agent in under 15 minutes.">
+<meta name="twitter:image" content="https://gunasaikrishnagoriparthy-spec.github.io/CSAI_Preview/images/hero-dashboard.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="csai-landing.css">
+<style>
+/* ===== DOCS VARIABLES ===== */
+:root {
+  --docs-sidebar-w: 264px;
+  --docs-toc-w: 220px;
+  --docs-content-max: 760px;
+  --docs-top-h: 56px;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --code-bg: #F3F4F8;
+  --code-border: #E4E5EC;
+  --callout-bg: rgba(46, 91, 255, 0.06);
+  --callout-border: rgba(46, 91, 255, 0.24);
+  --callout-warn-bg: rgba(230, 150, 10, 0.08);
+  --callout-warn-border: rgba(230, 150, 10, 0.3);
+  --callout-success-bg: rgba(14, 140, 96, 0.07);
+  --callout-success-border: rgba(14, 140, 96, 0.3);
+}
+html[data-theme="dark"] {
+  --code-bg: #1A1D2E;
+  --code-border: #2A2E48;
+  --callout-bg: rgba(46, 91, 255, 0.10);
+  --callout-border: rgba(46, 91, 255, 0.3);
+  --callout-warn-bg: rgba(230, 150, 10, 0.10);
+  --callout-warn-border: rgba(230, 150, 10, 0.35);
+  --callout-success-bg: rgba(14, 140, 96, 0.10);
+  --callout-success-border: rgba(14, 140, 96, 0.35);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+/* ===== TOP BAR ===== */
+.docs-topbar {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--docs-top-h);
+  background: rgba(250,250,247,0.9); backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border); z-index: 100;
+  display: flex; align-items: center; gap: 0;
+}
+html[data-theme="dark"] .docs-topbar { background: rgba(10,12,23,0.88); }
+.docs-logo-area {
+  width: var(--docs-sidebar-w); flex: none; padding: 0 20px;
+  display: flex; align-items: center; gap: 10px;
+  border-right: 1px solid var(--border);
+  height: 100%;
+}
+.docs-logo-area a { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+.docs-logo-area .logo-mark-svg { width: 24px; height: auto; fill: var(--ink); }
+html[data-theme="dark"] .docs-logo-area .logo-mark-svg { fill: #fff; }
+.docs-logo-area .logo-word { font-family: 'Astoria', var(--font-head); font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+.docs-logo-area .logo-ai { color: var(--accent); }
+.docs-logo-area .docs-badge {
+  font-size: 11px; font-weight: 700; background: var(--accent-soft);
+  color: var(--accent); border-radius: 4px; padding: 2px 7px;
+  letter-spacing: 0.04em;
+}
+.docs-top-nav { flex: 1; display: flex; align-items: center; padding: 0 20px; gap: 4px; }
+.docs-top-tab {
+  font-size: 14px; font-weight: 600; color: var(--muted); padding: 6px 14px;
+  border-radius: 7px; cursor: pointer; transition: background 0.12s ease, color 0.12s ease;
+  background: none; border: none; font-family: var(--font-body);
+}
+.docs-top-tab:hover { background: var(--accent-soft); color: var(--accent); }
+.docs-top-tab.active { background: var(--accent-soft); color: var(--accent); }
+.docs-search {
+  flex: none; margin: 0 12px 0 auto; display: flex; align-items: center;
+  gap: 8px; background: var(--surface); border: 1px solid var(--border-strong);
+  border-radius: 8px; padding: 6px 12px; cursor: pointer; color: var(--faint);
+  font-size: 13.5px; font-family: var(--font-body);
+  transition: border-color 0.15s ease;
+}
+.docs-search:hover { border-color: var(--accent); }
+.docs-search .kbd { font-size: 11px; background: var(--border); border-radius: 4px; padding: 1px 6px; color: var(--muted); }
+.docs-top-right { display: flex; align-items: center; gap: 10px; padding: 0 16px; border-left: 1px solid var(--border); height: 100%; }
+
+/* ===== LAYOUT ===== */
+.docs-shell { display: flex; padding-top: var(--docs-top-h); min-height: 100vh; }
+
+/* ===== SIDEBAR ===== */
+.docs-sidebar {
+  width: var(--docs-sidebar-w); flex: none;
+  position: fixed; top: var(--docs-top-h); bottom: 0; left: 0;
+  overflow-y: auto; overflow-x: hidden;
+  border-right: 1px solid var(--border);
+  padding: 24px 0 48px;
+  scrollbar-width: thin;
+}
+.docs-sidebar::-webkit-scrollbar { width: 4px; }
+.docs-sidebar::-webkit-scrollbar-track { background: transparent; }
+.docs-sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+.sidebar-section-label {
+  font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.09em; color: var(--faint); padding: 14px 20px 6px;
+}
+.sidebar-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 20px; font-size: 14px; font-weight: 500;
+  color: var(--muted); cursor: pointer; border-radius: 0;
+  transition: background 0.1s ease, color 0.1s ease;
+  position: relative; user-select: none;
+}
+.sidebar-item:hover { background: var(--accent-soft); color: var(--ink); }
+.sidebar-item.active { color: var(--accent); font-weight: 600; }
+.sidebar-item.active::before {
+  content: ""; position: absolute; left: 0; top: 20%; bottom: 20%;
+  width: 3px; background: var(--accent); border-radius: 0 2px 2px 0;
+}
+.sidebar-item.sub { padding-left: 38px; font-size: 13.5px; }
+.sidebar-divider { height: 1px; background: var(--border); margin: 10px 0; }
+.sidebar-group-toggle {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 20px; font-size: 13px; font-weight: 700;
+  color: var(--muted); cursor: pointer; text-transform: uppercase;
+  letter-spacing: 0.07em; user-select: none;
+}
+.sidebar-group-toggle:hover { color: var(--ink); }
+.sidebar-group-toggle svg { transition: transform 0.2s ease; }
+.sidebar-group-toggle.open svg { transform: rotate(90deg); }
+.sidebar-group-items { overflow: hidden; transition: max-height 0.25s ease; }
+.sidebar-group-items.closed { max-height: 0; }
+
+/* ===== MAIN CONTENT ===== */
+.docs-main {
+  flex: 1; margin-left: var(--docs-sidebar-w);
+  margin-right: var(--docs-toc-w);
+  padding: 48px 56px 120px;
+  min-width: 0;
+}
+.docs-content { max-width: var(--docs-content-max); }
+
+/* Breadcrumb */
+.docs-breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--faint); margin-bottom: 28px; }
+.docs-breadcrumb a { color: var(--muted); text-decoration: none; }
+.docs-breadcrumb a:hover { color: var(--accent); }
+.docs-breadcrumb svg { color: var(--border-strong); }
+
+/* Content typography */
+.docs-content h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 16px; }
+.docs-content h2 { font-size: 22px; font-weight: 700; margin: 40px 0 14px; padding-top: 8px; scroll-margin-top: 80px; letter-spacing: -0.01em; }
+.docs-content h3 { font-size: 17px; font-weight: 700; margin: 28px 0 10px; scroll-margin-top: 80px; }
+.docs-content p { font-size: 15.5px; color: var(--muted); line-height: 1.75; margin-bottom: 16px; text-wrap: pretty; }
+.docs-content a { color: var(--accent); text-decoration: none; }
+.docs-content a:hover { text-decoration: underline; }
+.docs-content ul, .docs-content ol { margin: 0 0 16px 22px; display: flex; flex-direction: column; gap: 8px; }
+.docs-content li { font-size: 15.5px; color: var(--muted); line-height: 1.65; }
+.docs-content strong { color: var(--ink); font-weight: 700; }
+.docs-content hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+
+/* Code inline */
+.docs-content code {
+  font-family: var(--mono); font-size: 13px;
+  background: var(--code-bg); border: 1px solid var(--code-border);
+  border-radius: 5px; padding: 2px 7px; color: var(--accent);
+}
+/* Code block */
+.code-block {
+  background: var(--code-bg); border: 1px solid var(--code-border);
+  border-radius: 10px; overflow: hidden; margin: 18px 0;
+}
+.code-block-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 9px 16px; border-bottom: 1px solid var(--code-border);
+  font-size: 12.5px; font-weight: 700; color: var(--faint);
+}
+.copy-btn {
+  background: none; border: 1px solid var(--border); border-radius: 6px;
+  padding: 3px 10px; font-size: 12px; font-weight: 600; color: var(--faint);
+  cursor: pointer; font-family: var(--font-body);
+  transition: border-color 0.12s ease, color 0.12s ease;
+}
+.copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+.code-block pre {
+  font-family: var(--mono); font-size: 13.5px; line-height: 1.7;
+  padding: 18px 20px; overflow-x: auto; color: var(--ink);
+  margin: 0;
+}
+.code-block pre .token-comment { color: var(--faint); }
+.code-block pre .token-key { color: var(--accent); }
+.code-block pre .token-str { color: #0E8C60; }
+.code-block pre .token-num { color: #C05621; }
+html[data-theme="dark"] .code-block pre .token-num { color: #F6A623; }
+
+/* Callouts */
+.callout {
+  background: var(--callout-bg); border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 18px 0;
+  display: flex; gap: 12px; align-items: flex-start;
+}
+.callout.warn { background: var(--callout-warn-bg); border-color: #E69600; }
+.callout.success { background: var(--callout-success-bg); border-color: #0E8C60; }
+.callout svg { flex: none; margin-top: 1px; }
+.callout.warn svg { color: #E69600; }
+.callout.success svg { color: #0E8C60; }
+.callout p { margin: 0; font-size: 14.5px; color: var(--ink); }
+.callout p strong { font-weight: 700; }
+.callout svg { color: var(--accent); }
+
+/* Card grids */
+.doc-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 20px 0; }
+.doc-cards.two { grid-template-columns: repeat(2, 1fr); }
+.doc-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 18px 20px; cursor: pointer;
+  text-decoration: none; display: block; color: var(--ink);
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+.doc-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 4px 16px rgba(46,91,255,0.1); }
+.doc-card h4 { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.doc-card h4 svg { color: var(--accent); flex: none; }
+.doc-card p { font-size: 13.5px; color: var(--muted); margin: 6px 0 0; line-height: 1.5; }
+
+/* Steps */
+.doc-steps { display: flex; flex-direction: column; gap: 0; margin: 20px 0; }
+.doc-step { display: flex; gap: 18px; padding: 0 0 28px; }
+.doc-step:last-child { padding-bottom: 0; }
+.step-num-col { flex: none; display: flex; flex-direction: column; align-items: center; }
+.step-num-badge {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-family: var(--font-head); font-size: 14px; font-weight: 700;
+  display: grid; place-items: center; flex: none;
+}
+.step-connector { flex: 1; width: 2px; background: var(--border); margin: 4px 0; min-height: 24px; }
+.step-body { flex: 1; min-width: 0; padding-top: 4px; }
+.step-body h4 { font-size: 15.5px; font-weight: 700; margin-bottom: 8px; }
+.step-body p { font-size: 14.5px; color: var(--muted); margin: 0; line-height: 1.6; }
+
+/* Tables */
+.doc-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14.5px; }
+.doc-table th {
+  text-align: left; padding: 10px 16px; background: var(--code-bg);
+  border-bottom: 1px solid var(--border); font-weight: 700; color: var(--ink);
+}
+.doc-table td { padding: 10px 16px; border-bottom: 1px solid var(--border); color: var(--muted); }
+.doc-table tr:last-child td { border-bottom: none; }
+
+/* Page nav */
+.docs-page-nav {
+  display: flex; gap: 12px; margin-top: 56px; padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+.page-nav-btn {
+  flex: 1; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 16px 20px; cursor: pointer;
+  text-decoration: none; color: var(--ink);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.page-nav-btn:hover { border-color: var(--accent); box-shadow: var(--shadow-card); }
+.page-nav-btn.next { align-items: flex-end; }
+.page-nav-btn span { font-size: 12px; color: var(--faint); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+.page-nav-btn strong { font-size: 14.5px; font-weight: 700; }
+
+/* Helpful */
+.docs-helpful { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 16px; }
+.docs-helpful span { font-size: 14px; color: var(--muted); font-weight: 600; }
+.helpful-btn {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 7px;
+  padding: 7px 16px; font-size: 14px; font-weight: 600; color: var(--muted);
+  cursor: pointer; font-family: var(--font-body);
+  transition: all 0.15s ease;
+}
+.helpful-btn:hover { border-color: var(--accent); color: var(--accent); }
+.helpful-btn.voted { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+/* ===== RIGHT TOC ===== */
+.docs-toc {
+  width: var(--docs-toc-w); flex: none;
+  position: fixed; top: var(--docs-top-h); right: 0; bottom: 0;
+  overflow-y: auto; padding: 36px 20px 48px;
+  border-left: 1px solid var(--border);
+}
+.toc-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; color: var(--faint); margin-bottom: 12px; }
+.toc-item {
+  display: block; font-size: 13px; color: var(--muted);
+  padding: 5px 0; text-decoration: none;
+  border-left: 2px solid transparent; padding-left: 12px; margin-left: -12px;
+  transition: color 0.12s ease, border-color 0.12s ease;
+}
+.toc-item:hover { color: var(--accent); }
+.toc-item.active { color: var(--accent); border-left-color: var(--accent); font-weight: 600; }
+.toc-item.sub { font-size: 12.5px; padding-left: 22px; margin-left: -12px; }
+
+/* ===== VERSION BADGE ===== */
+.version-banner {
+  background: oklch(0.88 0.12 145); color: oklch(0.28 0.12 145);
+  font-size: 13px; font-weight: 600; padding: 10px 24px;
+  text-align: center; border-bottom: 1px solid oklch(0.78 0.12 145);
+}
+html[data-theme="dark"] .version-banner {
+  background: oklch(0.27 0.10 145); color: oklch(0.82 0.14 145);
+  border-bottom-color: oklch(0.36 0.10 145);
+}
+.version-banner a { color: inherit; font-weight: 700; }
+
+/* Search modal */
+.search-modal-bg {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.4);
+  z-index: 200; display: flex; align-items: flex-start; justify-content: center;
+  padding-top: 10vh; opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+}
+.search-modal-bg.open { opacity: 1; pointer-events: all; }
+.search-modal {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; width: min(600px, calc(100vw - 32px));
+  box-shadow: 0 24px 64px rgba(0,0,0,0.3); overflow: hidden;
+}
+.search-input-wrap { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--border); }
+.search-input-wrap svg { color: var(--faint); flex: none; }
+.search-input-wrap input {
+  font-family: var(--font-body); font-size: 16px; background: none;
+  border: none; outline: none; color: var(--ink); flex: 1;
+}
+.search-input-wrap input::placeholder { color: var(--faint); }
+.search-results { padding: 10px 8px; }
+.search-result-item {
+  padding: 10px 14px; border-radius: 8px; cursor: pointer;
+  display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--muted);
+}
+.search-result-item:hover, .search-result-item.focused { background: var(--accent-soft); color: var(--accent); }
+.search-result-item .sr-icon { flex: none; color: var(--faint); }
+.search-result-item:hover .sr-icon, .search-result-item.focused .sr-icon { color: var(--accent); }
+
+/* Mobile */
+.docs-menu-btn { display: none; }
+@media (max-width: 1100px) {
+  .docs-toc { display: none; }
+  .docs-main { margin-right: 0; }
+}
+@media (max-width: 860px) {
+  .docs-sidebar { transform: translateX(-100%); transition: transform 0.25s ease; z-index: 90; background: var(--bg); }
+  .docs-sidebar.open { transform: translateX(0); }
+  .docs-main { margin-left: 0; padding: 36px 24px 80px; }
+  .docs-menu-btn { display: grid; place-items: center; width: 36px; height: 36px; background: none; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; margin-left: 12px; color: var(--muted); }
+  .docs-logo-area { border-right: none; }
+}
+</style>
+<script>
+  (function () {
+    try {
+      var s = localStorage.getItem("csai-theme");
+      document.documentElement.setAttribute("data-theme", s || "light");
+    } catch(e) {}
+  })();
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gunasaikrishnagoriparthy-spec.github.io/CSAI_Preview/#org","name":"ControlShift AI","alternateName":"CSAI","url":"https://gunasaikrishnagoriparthy-spec.github.io/CSAI_Preview/","logo":"https://gunasaikrishnagoriparthy-spec.github.io/CSAI_Preview/images/hero-dashboard.webp","description":"All-in-one no-code platform for AI Voice, Chat and Avatar agents with built-in CRM and marketing.","foundingDate":"2025","email":"hello@controlshiftai.com","address":{"@type":"PostalAddress","addressLocality":"Sydney","addressRegion":"NSW","addressCountry":"AU"},"sameAs":["https://www.linkedin.com/company/controlshift-ai/","https://instagram.com/controlshiftai","https://facebook.com/controlshiftai","https://x.com/controlshiftai","https://youtube.com/@controlshiftai"]},{"@type":"WebSite","@id":"https://gunasaikrishnagoriparthy-spec.github.io/CSAI_Preview/#website","url":"https://gunasaikrishnagoriparthy-spec.github.io/CSAI_Preview/","name":"ControlShift AI","publisher":{"@id":"https://gunasaikrishnagoriparthy-spec.github.io/CSAI_Preview/#org"}}]}</script>
+</head>
+<body>
+
+<!-- Version banner -->
+<div class="version-banner">🎉 CtrlShiftAI 1.0 is released — <a href="#changelog">See what's new</a></div>
+
+<!-- Top bar -->
+<header class="docs-topbar">
+  <div class="docs-logo-area">
+    <a href="index.html">
+      <svg class="logo-mark-svg" viewBox="0 0 313.24 359.21" xmlns="http://www.w3.org/2000/svg"><path d="M39.19,249.68V112.43l118.43-67.42,65.61,36.8-16.87,10.93-50.82-24.54-92.31,53.98-2.75,117.21,50.49,32.2-.23,19.81-71.55-41.73ZM157.49,0L0,89.64v182.54l149.19,87.03,1.2-108.94-50.21-32.03,1.72-73.26,55.4-32.4,51.91,25.05,92.62-55.4L157.49,0Z"></path><path d="M313.24,94.92l-146.37,83.24v111.61l111.2-61.78v24.71l-111.21,65.58v39.92l146.37-85.54v-105.02l-105.5,58.92-.95-31.84,106.46-57.98v-41.83Z"></path></svg>
+      <span class="logo-word">CtrlShift<span class="logo-ai">AI</span></span>
+    </a>
+    <span class="docs-badge">Docs</span>
+  </div>
+  <nav class="docs-top-nav">
+    <button class="docs-top-tab active" data-tab="overview" onclick="switchTab('overview',this)">Overview</button>
+    <button class="docs-top-tab" data-tab="voice" onclick="switchTab('voice',this)">Voice Agent</button>
+    <button class="docs-top-tab" data-tab="chat" onclick="switchTab('chat',this)">Chat Agent</button>
+    <button class="docs-top-tab" data-tab="avatar" onclick="switchTab('avatar',this)">AI Avatar</button>
+    <button class="docs-top-tab" data-tab="api" onclick="switchTab('api',this)">API Reference</button>
+    <button class="docs-top-tab" data-tab="changelog" onclick="switchTab('changelog',this)">Changelog</button>
+  </nav>
+  <button class="docs-search" id="search-trigger" onclick="openSearch()">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+    Search docs…
+    <span class="kbd">⌘K</span>
+  </button>
+  <div class="docs-top-right">
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+      <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+    </button>
+    <a class="btn btn-primary" href="signup.html" style="padding:8px 16px;font-size:13.5px;">Get started</a>
+  </div>
+  <button class="docs-menu-btn" id="menu-btn" onclick="toggleSidebar()" aria-label="Toggle sidebar">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+  </button>
+</header>
+
+<!-- Docs shell -->
+<div class="docs-shell">
+
+  <!-- Sidebar -->
+  <aside class="docs-sidebar" id="docs-sidebar">
+    <div id="sidebar-content"></div>
+  </aside>
+
+  <!-- Main -->
+  <main class="docs-main">
+    <div class="docs-content" id="docs-content"></div>
+  </main>
+
+  <!-- TOC -->
+  <nav class="docs-toc" id="docs-toc"></nav>
+</div>
+
+<!-- Search modal -->
+<div class="search-modal-bg" id="search-bg" onclick="if(event.target===this)closeSearch()">
+  <div class="search-modal">
+    <div class="search-input-wrap">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+      <input id="search-input" type="text" placeholder="Search documentation…" oninput="filterSearch(this.value)">
+      <span class="kbd" style="cursor:pointer" onclick="closeSearch()">Esc</span>
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+
+<script src="csai-theme.js"></script>
+<script src="csai-cursor.js"></script>
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const PAGES = {
+  // ── OVERVIEW ──────────────────────────────────────────
+  "intro": {
+    tab: "overview", title: "Introduction", breadcrumb: ["Overview"],
+    toc: ["what-is-ctrlshiftai","choose-your-path","platform-overview","credits"],
+    prev: null, next: { id:"quick-start", label:"Quick Start" },
+    content: `
+<h1 id="intro">Introduction</h1>
+<p>Welcome to the official CtrlShiftAI documentation. This is your single source of truth for building, configuring and managing AI agents across voice, chat and avatar channels.</p>
+<div class="callout success">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 15.01 9 12.01"></polyline></svg>
+  <p><strong>CtrlShiftAI 1.0 is live.</strong> The platform is fully operational — sign up and have your first agent live in under 10 minutes.</p>
+</div>
+<h2 id="what-is-ctrlshiftai">What is CtrlShiftAI?</h2>
+<p>CtrlShiftAI is an <strong>all-in-one no-code platform</strong> that lets any business build and deploy AI agents — across phone calls, websites and social channels — without writing a single line of code.</p>
+<p>The platform has three core products:</p>
+<table class="doc-table">
+  <tr><th>Product</th><th>What it does</th><th>Who it's for</th></tr>
+  <tr><td><strong>Voice Agent</strong></td><td>Answers and makes phone calls</td><td>Any inbound / outbound call workflow</td></tr>
+  <tr><td><strong>Chat Agent</strong></td><td>Handles chat on web and social</td><td>Customer service, lead qualification</td></tr>
+  <tr><td><strong>AI Avatar</strong></td><td>Video presence on your website</td><td>Sales demos, onboarding, engagement</td></tr>
+</table>
+<p>Behind every agent is a <strong>built-in CRM</strong>, <strong>marketing engine</strong> and <strong>revenue analytics</strong> dashboard.</p>
+<h2 id="choose-your-path">Choose your path</h2>
+<div class="doc-cards">
+  <a class="doc-card" onclick="loadPage('va-intro')">
+    <h4><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 3 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>Voice Agent</h4>
+    <p>Build AI agents that answer and make calls — inbound support, outbound sales, appointment booking.</p>
+  </a>
+  <a class="doc-card" onclick="loadPage('cb-intro')">
+    <h4><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>Chat Agent</h4>
+    <p>Deploy no-code chatbots on your website and social channels — live in under 10 minutes.</p>
+  </a>
+  <a class="doc-card" onclick="loadPage('api-intro')">
+    <h4><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>API Reference</h4>
+    <p>Integrate CtrlShiftAI into your own apps with our REST API — webhooks, conversations, CRM.</p>
+  </a>
+</div>
+<h2 id="platform-overview">Platform overview</h2>
+<p>The platform is structured around three layers:</p>
+<ul>
+  <li><strong>Agents</strong> — the AI workers (Voice, Chat, Avatar)</li>
+  <li><strong>Workflows</strong> — the logic that connects agents to your business processes</li>
+  <li><strong>Intelligence</strong> — the CRM, marketing engine and analytics that learn from every conversation</li>
+</ul>
+<h2 id="credits">AI Credits</h2>
+<p>All plans include a monthly credit allowance. Credits are consumed per <strong>conversation</strong>: one user interacting with any agent within a 24-hour window = 1 conversation, regardless of how many messages are exchanged.</p>
+<table class="doc-table">
+  <tr><th>Plan</th><th>Credits / month</th><th>Overage</th></tr>
+  <tr><td>Basic</td><td>15,000</td><td>Paused until renewal</td></tr>
+  <tr><td>Starter</td><td>50,000</td><td>Credit packs available</td></tr>
+  <tr><td>Professional</td><td>150,000</td><td>Credit packs available</td></tr>
+  <tr><td>Enterprise</td><td>Custom</td><td>Negotiated</td></tr>
+</table>`
+  },
+  "quick-start": {
+    tab: "overview", title: "Quick Start", breadcrumb: ["Overview"],
+    toc: ["step-1","step-2","step-3"],
+    prev: { id:"intro", label:"Introduction" }, next: { id:"va-intro", label:"Voice Agent — Intro" },
+    content: `
+<h1>Quick Start</h1>
+<p>Get your first AI agent live in under 10 minutes. No developers required.</p>
+<div class="callout">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+  <p>You'll need a free CtrlShiftAI account. <a href="signup.html">Start your 14-day trial →</a></p>
+</div>
+<h2 id="step-1">Step 1 — Create your account</h2>
+<div class="doc-steps">
+  <div class="doc-step">
+    <div class="step-num-col"><div class="step-num-badge">1</div><div class="step-connector"></div></div>
+    <div class="step-body"><h4>Sign up</h4><p>Go to <a href="signup.html">app.controlshiftai.com</a> and create your account with Google, GitHub or email.</p></div>
+  </div>
+  <div class="doc-step">
+    <div class="step-num-col"><div class="step-num-badge">2</div><div class="step-connector"></div></div>
+    <div class="step-body"><h4>Choose your agent type</h4><p>Select <strong>Chat Agent</strong> if you want to start with your website. Select <strong>Voice Agent</strong> for phone calls.</p></div>
+  </div>
+  <div class="doc-step">
+    <div class="step-num-col"><div class="step-num-badge">3</div></div>
+    <div class="step-body"><h4>Follow the setup wizard</h4><p>The onboarding wizard will prompt you to upload your business knowledge, customise the agent's tone and set up integrations.</p></div>
+  </div>
+</div>
+<h2 id="step-2">Step 2 — Train your agent</h2>
+<p>Upload your knowledge sources in <strong>Settings → Knowledge Base</strong>. Accepted formats:</p>
+<ul>
+  <li>Plain text, Markdown or PDF documents</li>
+  <li>Your website URL (we crawl it automatically)</li>
+  <li>FAQs in CSV or JSON format</li>
+</ul>
+<div class="callout warn">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+  <p><strong>Quality matters.</strong> The more specific and accurate your knowledge base, the better your agent will perform. Include your pricing, FAQs and common objections.</p>
+</div>
+<h2 id="step-3">Step 3 — Deploy</h2>
+<p>Add the embed snippet to your website or connect your phone number in the Voice Agent settings. Your agent is live and logging every conversation to your CRM.</p>
+<div class="code-block">
+  <div class="code-block-header"><span>HTML — Chat Agent embed</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+  <pre><span class="token-comment"><!-- Add this before &lt;/body&gt; on your site --></span>
+&lt;script src="https://app.controlshiftai.com/embed.js"
+  data-agent-id=<span class="token-str">"YOUR_AGENT_ID"</span>
+  data-position=<span class="token-str">"bottom-right"</span>
+  async&gt;&lt;/script&gt;</pre>
+</div>`
+  },
+
+  // ── VOICE AGENT ───────────────────────────────────────
+  "va-intro": {
+    tab: "voice", title: "Introduction", breadcrumb: ["Voice Agent"],
+    toc: ["overview","use-cases","how-it-works"],
+    prev: { id:"quick-start", label:"Quick Start" }, next: { id:"va-getting-started", label:"Getting Started" },
+    content: `
+<h1>Voice Agent — Introduction</h1>
+<p>The CtrlShiftAI Voice Agent is an AI-powered phone system that handles inbound and outbound calls on behalf of your business — in a natural, on-brand voice, 24 hours a day.</p>
+<h2 id="overview">Overview</h2>
+<p>Voice Agents are trained on your business knowledge and can:</p>
+<ul>
+  <li>Answer every inbound call — no missed leads, no voicemail</li>
+  <li>Run outbound call campaigns for sales and follow-up</li>
+  <li>Book appointments directly into your calendar</li>
+  <li>Qualify leads and hand off to a human when needed</li>
+  <li>Transcribe, summarise and score every call in your CRM</li>
+</ul>
+<h2 id="use-cases">Common use cases</h2>
+<div class="doc-cards two">
+  <div class="doc-card"><h4><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>Real estate</h4><p>After-hours property enquiries, inspection bookings and vendor updates — handled automatically.</p></div>
+  <div class="doc-card"><h4><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg>Healthcare</h4><p>Patient appointment reminders, rescheduling and after-hours triage — without extra reception staff.</p></div>
+  <div class="doc-card"><h4><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.6 5.6l-6.4 6.4a2 2 0 0 0 2.8 2.8l6.4-6.4a4 4 0 0 0 5.6-5.6l-2.5 2.5-2.4-2.4z"></path></svg>Trades</h4><p>Job enquiries and booking confirmations answered while you're on site.</p></div>
+  <div class="doc-card"><h4><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8z"></path></svg>Sales</h4><p>Outbound follow-up calls and cold campaigns at scale with AI-drafted scripts.</p></div>
+</div>
+<h2 id="how-it-works">How it works</h2>
+<p>When a call arrives, the Voice Agent follows this pipeline:</p>
+<div class="doc-steps">
+  <div class="doc-step"><div class="step-num-col"><div class="step-num-badge">1</div><div class="step-connector"></div></div><div class="step-body"><h4>Speech recognition</h4><p>The caller's speech is transcribed in real time with &lt;200ms latency.</p></div></div>
+  <div class="doc-step"><div class="step-num-col"><div class="step-num-badge">2</div><div class="step-connector"></div></div><div class="step-body"><h4>Intent understanding</h4><p>The LLM interprets intent, matches it against your knowledge base and selects the right response.</p></div></div>
+  <div class="doc-step"><div class="step-num-col"><div class="step-num-badge">3</div><div class="step-connector"></div></div><div class="step-body"><h4>Voice synthesis</h4><p>The response is synthesised in your chosen voice and played back to the caller.</p></div></div>
+  <div class="doc-step"><div class="step-num-col"><div class="step-num-badge">4</div></div><div class="step-body"><h4>CRM logging</h4><p>The full transcript, summary and lead status are written to your CRM in real time.</p></div></div>
+</div>`
+  },
+  "va-getting-started": {
+    tab: "voice", title: "Getting Started", breadcrumb: ["Voice Agent"],
+    toc: ["prerequisites","create-agent","connect-number"],
+    prev: { id:"va-intro", label:"Introduction" }, next: { id:"va-create", label:"Creating an Agent" },
+    content: `
+<h1>Getting Started with Voice Agent</h1>
+<p>This guide walks you through setting up your first Voice Agent from scratch.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<ul>
+  <li>A CtrlShiftAI account (any plan)</li>
+  <li>Your business knowledge base — FAQs, pricing, services (text or PDF)</li>
+  <li>A phone number to forward to the agent, or purchase one in the dashboard</li>
+</ul>
+<h2 id="create-agent">Create your first agent</h2>
+<div class="doc-steps">
+  <div class="doc-step"><div class="step-num-col"><div class="step-num-badge">1</div><div class="step-connector"></div></div><div class="step-body"><h4>Navigate to Voice Agents</h4><p>From your dashboard, click <strong>Agents → Voice</strong> in the left sidebar, then click <strong>New Agent</strong>.</p></div></div>
+  <div class="doc-step"><div class="step-num-col"><div class="step-num-badge">2</div><div class="step-connector"></div></div><div class="step-body"><h4>Name and describe your agent</h4><p>Give the agent a name (e.g. "Support Line") and describe its role. This is used internally only.</p></div></div>
+  <div class="doc-step"><div class="step-num-col"><div class="step-num-badge">3</div><div class="step-connector"></div></div><div class="step-body"><h4>Upload knowledge</h4><p>Upload PDFs, paste text or enter your website URL. The agent will be trained on this content.</p></div></div>
+  <div class="doc-step"><div class="step-num-col"><div class="step-num-badge">4</div></div><div class="step-body"><h4>Configure and save</h4><p>Set the greeting message, fallback behaviour and CRM field mapping. Click <strong>Save Agent</strong>.</p></div></div>
+</div>
+<h2 id="connect-number">Connect a phone number</h2>
+<p>In <strong>Agent Settings → Phone Number</strong>, either:</p>
+<ul>
+  <li><strong>Forward an existing number</strong> — point your current phone number to the CtrlShiftAI SIP address shown in settings</li>
+  <li><strong>Purchase a new number</strong> — buy a local Australian number directly in the dashboard ($2/month)</li>
+</ul>
+<div class="callout">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+  <p>Call recording disclosure is played automatically at the start of every call. See our <a href="privacy.html#voice-recording">Voice Recording Consent policy</a> for details.</p>
+</div>`
+  },
+  "va-create": {
+    tab: "voice", title: "Creating an Agent", breadcrumb: ["Voice Agent"],
+    toc: ["agent-settings","voice-selection","greeting","fallback"],
+    prev: { id:"va-getting-started", label:"Getting Started" }, next: { id:"va-managing", label:"Managing Agents" },
+    content: `
+<h1>Creating an Agent</h1>
+<p>A Voice Agent is configured through four key areas: <strong>Agent Settings</strong>, <strong>Voice</strong>, <strong>Greeting</strong> and <strong>Fallback Behaviour</strong>.</p>
+<h2 id="agent-settings">Agent Settings</h2>
+<table class="doc-table">
+  <tr><th>Setting</th><th>Description</th><th>Default</th></tr>
+  <tr><td><code>name</code></td><td>Internal display name</td><td>—</td></tr>
+  <tr><td><code>language</code></td><td>Primary conversation language</td><td>English (AU)</td></tr>
+  <tr><td><code>timezone</code></td><td>Used for scheduling and CRM timestamps</td><td>Australia/Sydney</td></tr>
+  <tr><td><code>max_call_duration</code></td><td>Auto-end call after N seconds (0 = unlimited)</td><td>600</td></tr>
+  <tr><td><code>human_handoff</code></td><td>Number to transfer when agent cannot assist</td><td>—</td></tr>
+</table>
+<h2 id="voice-selection">Voice selection</h2>
+<p>Choose from 12 built-in Australian voices across four styles: <strong>Professional</strong>, <strong>Friendly</strong>, <strong>Authoritative</strong> and <strong>Warm</strong>. Custom voice cloning is available on Enterprise plans.</p>
+<h2 id="greeting">Greeting message</h2>
+<p>The first thing callers hear. Keep it short and clear:</p>
+<div class="code-block">
+  <div class="code-block-header"><span>Example greeting</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+  <pre><span class="token-str">"Hi, thanks for calling Acme Trades. I'm your AI assistant. How can I help you today?"</span></pre>
+</div>
+<div class="callout warn">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+  <p>Do not instruct the agent to claim it is human. This violates our <a href="privacy.html#ai-policy">Responsible AI Policy</a> and Australian law.</p>
+</div>
+<h2 id="fallback">Fallback behaviour</h2>
+<p>When the agent cannot answer a question or the caller asks to speak with a human, it will:</p>
+<ol>
+  <li>Acknowledge it can't help with this specific query</li>
+  <li>Offer to transfer to the <code>human_handoff</code> number (if configured)</li>
+  <li>Offer to take a message and log it in the CRM</li>
+</ol>`
+  },
+
+  // ── CHAT AGENT ────────────────────────────────────────
+  "cb-intro": {
+    tab: "chat", title: "Introduction", breadcrumb: ["Chat Agent"],
+    toc: ["what-is-chat","channels","quick-deploy"],
+    prev: { id:"va-create", label:"Creating an Agent" }, next: { id:"cb-getting-started", label:"Getting Started" },
+    content: `
+<h1>Chat Agent — Introduction</h1>
+<p>The CtrlShiftAI Chat Agent is a no-code conversational AI that you can deploy on your website and social channels in under 10 minutes. It qualifies leads, answers questions and books appointments — like having a sales rep available 24/7.</p>
+<h2 id="what-is-chat">What is a Chat Agent?</h2>
+<p>A Chat Agent is a purpose-built conversational workflow trained on your business knowledge. Unlike a generic chatbot, it:</p>
+<ul>
+  <li>Answers accurately from <em>your</em> content — FAQs, pricing, policies</li>
+  <li>Qualifies leads with smart, adaptive questions</li>
+  <li>Connects to your calendar, CRM and payment tools</li>
+  <li>Escalates to a human when needed — with full context</li>
+</ul>
+<h2 id="channels">Supported channels</h2>
+<table class="doc-table">
+  <tr><th>Channel</th><th>Setup method</th><th>Status</th></tr>
+  <tr><td>Website (web widget)</td><td>HTML embed snippet</td><td>✅ Available</td></tr>
+  <tr><td>Facebook Messenger</td><td>OAuth connection</td><td>✅ Available</td></tr>
+  <tr><td>Instagram DMs</td><td>OAuth connection</td><td>✅ Available</td></tr>
+  <tr><td>WhatsApp Business</td><td>API key</td><td>✅ Available</td></tr>
+  <tr><td>SMS</td><td>Twilio number</td><td>🔜 Coming soon</td></tr>
+</table>
+<h2 id="quick-deploy">Deploy in 3 steps</h2>
+<div class="doc-steps">
+  <div class="doc-step"><div class="step-num-col"><div class="step-num-badge">1</div><div class="step-connector"></div></div><div class="step-body"><h4>Create a bot</h4><p>Go to <strong>Agents → Chat → New Bot</strong>, give it a name and upload your knowledge.</p></div></div>
+  <div class="doc-step"><div class="step-num-col"><div class="step-num-badge">2</div><div class="step-connector"></div></div><div class="step-body"><h4>Build your flow</h4><p>Use the drag-and-drop flow builder to define conversation paths, lead capture fields and hand-off rules.</p></div></div>
+  <div class="doc-step"><div class="step-num-col"><div class="step-num-badge">3</div></div><div class="step-body"><h4>Embed or connect</h4><p>Copy the embed snippet for your website, or connect your social channels via the Channels tab.</p></div></div>
+</div>`
+  },
+  "cb-getting-started": {
+    tab: "chat", title: "Getting Started", breadcrumb: ["Chat Agent"],
+    toc: ["create-bot","knowledge","deploy"],
+    prev: { id:"cb-intro", label:"Introduction" }, next: { id:"cb-build-flows", label:"Building Flows" },
+    content: `
+<h1>Getting Started with Chat Agent</h1>
+<p>Set up your first Chat Agent in minutes. This guide covers creation, knowledge training and deployment.</p>
+<h2 id="create-bot">Create a new bot</h2>
+<ol>
+  <li>From your dashboard, navigate to <strong>Agents → Chat</strong></li>
+  <li>Click <strong>+ New Bot</strong></li>
+  <li>Enter a name, select a language and choose a colour scheme</li>
+  <li>Click <strong>Create Bot</strong> — you'll land in the Bot Builder</li>
+</ol>
+<h2 id="knowledge">Upload knowledge</h2>
+<p>In the <strong>Knowledge Base</strong> tab, upload one or more sources:</p>
+<div class="code-block">
+  <div class="code-block-header"><span>Accepted formats</span></div>
+  <pre>- PDF documents  (max 50MB each)
+- Plain text / Markdown
+- Website URL    (auto-crawled, up to 200 pages)
+- CSV / JSON FAQ pairs
+- Sitemap XML</pre>
+</div>
+<div class="callout">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+  <p>Knowledge sources are re-indexed automatically every 24 hours if a URL source is connected. Manual re-index is available in Settings.</p>
+</div>
+<h2 id="deploy">Deploy to your website</h2>
+<p>Copy the embed snippet from <strong>Deploy → Website</strong>:</p>
+<div class="code-block">
+  <div class="code-block-header"><span>HTML embed</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+  <pre>&lt;script
+  src=<span class="token-str">"https://app.controlshiftai.com/chat.js"</span>
+  data-agent=<span class="token-str">"YOUR_BOT_ID"</span>
+  data-color=<span class="token-str">"#2E5BFF"</span>
+  data-position=<span class="token-str">"bottom-right"</span>
+  defer&gt;
+&lt;/script&gt;</pre>
+</div>
+<p>Paste this before the <code>&lt;/body&gt;</code> tag on every page where you want the agent to appear.</p>`
+  },
+  "cb-build-flows": {
+    tab: "chat", title: "Building Flows", breadcrumb: ["Chat Agent"],
+    toc: ["flow-builder","nodes","conditions","testing"],
+    prev: { id:"cb-getting-started", label:"Getting Started" }, next: { id:"cb-config", label:"Configuration Guide" },
+    content: `
+<h1>Building Flows</h1>
+<p>The Flow Builder is a visual drag-and-drop tool for designing conversation paths. Each flow is made up of <strong>nodes</strong> connected by <strong>edges</strong>.</p>
+<h2 id="flow-builder">Flow Builder overview</h2>
+<p>Access the Flow Builder by opening a bot and clicking the <strong>Flows</strong> tab. The canvas shows a visual map of all conversation paths.</p>
+<h2 id="nodes">Node types</h2>
+<table class="doc-table">
+  <tr><th>Node</th><th>Purpose</th></tr>
+  <tr><td><strong>Message</strong></td><td>Sends a text or rich message to the user</td></tr>
+  <tr><td><strong>Question</strong></td><td>Asks a question and captures user input</td></tr>
+  <tr><td><strong>AI Response</strong></td><td>Let the LLM answer from your knowledge base</td></tr>
+  <tr><td><strong>Condition</strong></td><td>Branches the flow based on variable values</td></tr>
+  <tr><td><strong>Integration</strong></td><td>Triggers a CRM update, calendar booking or webhook</td></tr>
+  <tr><td><strong>Handoff</strong></td><td>Transfers the conversation to a human agent</td></tr>
+  <tr><td><strong>End</strong></td><td>Closes the conversation</td></tr>
+</table>
+<h2 id="conditions">Conditions and variables</h2>
+<p>Use <strong>Question</strong> nodes to capture user input into variables. Reference them with double braces:</p>
+<div class="code-block">
+  <div class="code-block-header"><span>Variable syntax</span></div>
+  <pre><span class="token-str">"Thanks {{first_name}}, I've booked your inspection for {{date}}."</span></pre>
+</div>
+<h2 id="testing">Testing your flow</h2>
+<p>Click <strong>Preview</strong> in the top right of the Flow Builder to open a live test chat. All conversations in Preview mode are marked as test data and excluded from CRM and analytics.</p>
+<div class="callout success">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 15.01 9 12.01"></polyline></svg>
+  <p>Test conversations don't count against your monthly credit allowance.</p>
+</div>`
+  },
+  "cb-config": {
+    tab: "chat", title: "Configuration Guide", breadcrumb: ["Chat Agent"],
+    toc: ["appearance","behaviour","integrations","crm-mapping"],
+    prev: { id:"cb-build-flows", label:"Building Flows" }, next: { id:"cb-best-practices", label:"Best Practices" },
+    content: `
+<h1>Chat Agent — Configuration Guide</h1>
+<p>Fine-tune every aspect of your Chat Agent's behaviour, appearance and integrations.</p>
+<h2 id="appearance">Appearance</h2>
+<table class="doc-table">
+  <tr><th>Option</th><th>Description</th></tr>
+  <tr><td>Primary colour</td><td>Accent colour for the widget button and CTAs</td></tr>
+  <tr><td>Avatar</td><td>Upload a brand logo or agent avatar image</td></tr>
+  <tr><td>Widget position</td><td>bottom-right (default), bottom-left, or embedded</td></tr>
+  <tr><td>Welcome message</td><td>Shown before the user types their first message</td></tr>
+  <tr><td>Launcher icon</td><td>Chat bubble, custom SVG or hide (embedded mode only)</td></tr>
+</table>
+<h2 id="behaviour">Behaviour</h2>
+<table class="doc-table">
+  <tr><th>Option</th><th>Default</th><th>Description</th></tr>
+  <tr><td><code>auto_open</code></td><td>false</td><td>Open the widget automatically after N seconds on page</td></tr>
+  <tr><td><code>language_detection</code></td><td>true</td><td>Auto-detect and respond in the user's browser language</td></tr>
+  <tr><td><code>typing_indicator</code></td><td>true</td><td>Show a typing animation while the agent generates a response</td></tr>
+  <tr><td><code>session_timeout</code></td><td>30 min</td><td>Close inactive sessions after N minutes</td></tr>
+</table>
+<h2 id="integrations">Integrations</h2>
+<p>Connect one-click integrations in <strong>Settings → Integrations</strong>:</p>
+<ul>
+  <li><strong>Calendars:</strong> Google Calendar, Calendly, Acuity</li>
+  <li><strong>CRM:</strong> HubSpot, Salesforce, Pipedrive (native), Zapier for everything else</li>
+  <li><strong>Payments:</strong> Stripe (take deposits mid-conversation)</li>
+  <li><strong>Email:</strong> Mailchimp, ActiveCampaign, ConvertKit</li>
+</ul>
+<h2 id="crm-mapping">CRM field mapping</h2>
+<p>Map captured variables to CRM fields in <strong>Settings → CRM Mapping</strong>. Every conversation syncs automatically after it ends.</p>
+<div class="code-block">
+  <div class="code-block-header"><span>Example field map (JSON)</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+  <pre>{
+  <span class="token-key">"first_name"</span>: <span class="token-str">"contact.firstName"</span>,
+  <span class="token-key">"email"</span>: <span class="token-str">"contact.email"</span>,
+  <span class="token-key">"enquiry_type"</span>: <span class="token-str">"deal.type"</span>,
+  <span class="token-key">"booking_date"</span>: <span class="token-str">"deal.closeDate"</span>
+}</pre>
+</div>`
+  },
+  "cb-best-practices": {
+    tab: "chat", title: "Best Practices", breadcrumb: ["Chat Agent"],
+    toc: ["knowledge","flows","conversion","handoff"],
+    prev: { id:"cb-config", label:"Configuration Guide" }, next: { id:"api-intro", label:"API Reference" },
+    content: `
+<h1>Chat Agent — Best Practices</h1>
+<p>Agents built well outperform agents built fast. These practices come from CtrlShiftAI customers who've seen the biggest improvements.</p>
+<h2 id="knowledge">Knowledge base quality</h2>
+<ul>
+  <li>Write FAQs in the <em>exact phrasing your customers use</em>, not internal jargon</li>
+  <li>Include pricing — agents that dodge pricing questions lose trust fast</li>
+  <li>Add a "What we don't do" section to prevent out-of-scope answers</li>
+  <li>Re-upload your knowledge base whenever your services or pricing changes</li>
+</ul>
+<h2 id="flows">Flow design</h2>
+<ul>
+  <li>Keep the opening message to one short sentence — let the user drive</li>
+  <li>Ask only one question per node; multi-question nodes confuse users</li>
+  <li>Always have a graceful exit — don't trap users in loops</li>
+  <li>Use the <strong>AI Response</strong> node for open-ended questions; use <strong>Question</strong> nodes for structured capture</li>
+</ul>
+<h2 id="conversion">Increasing conversion</h2>
+<ul>
+  <li>Trigger the widget after 20–30 seconds on key landing pages (not on every page)</li>
+  <li>Offer a lead magnet (free consult, checklist) before asking for contact details</li>
+  <li>Send an immediate email follow-up after a lead is captured — use the Email integration</li>
+</ul>
+<div class="callout success">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 15.01 9 12.01"></polyline></svg>
+  <p>Customers who trigger the widget after 25 seconds see <strong>2.4× higher lead capture rates</strong> compared to immediate-open widgets.</p>
+</div>
+<h2 id="handoff">Human handoff</h2>
+<ul>
+  <li>Always configure a handoff path — users with complex needs should never hit a dead end</li>
+  <li>Pass the full conversation transcript to the human agent on handoff</li>
+  <li>Set a business-hours condition so handoff only fires when a human is available</li>
+</ul>`
+  },
+
+  // ── API REFERENCE ─────────────────────────────────────
+  "api-intro": {
+    tab: "api", title: "API Reference", breadcrumb: ["API"],
+    toc: ["authentication","base-url","rate-limits","errors"],
+    prev: { id:"cb-best-practices", label:"Chat Best Practices" }, next: { id:"changelog", label:"Changelog" },
+    content: `
+<h1>API Reference</h1>
+<p>The CtrlShiftAI REST API gives you programmatic access to agents, conversations, leads and CRM data. All endpoints return JSON.</p>
+<div class="callout">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+  <p>The API is available on <strong>Starter</strong> plan and above. Full documentation at <a href="https://docs.controlshiftai.com" target="_blank">docs.controlshiftai.com</a>.</p>
+</div>
+<h2 id="authentication">Authentication</h2>
+<p>All API requests require a Bearer token passed in the <code>Authorization</code> header:</p>
+<div class="code-block">
+  <div class="code-block-header"><span>Authorization header</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+  <pre>Authorization: Bearer <span class="token-str">csai_sk_live_xxxxxxxxxxxxxxxxxxxx</span></pre>
+</div>
+<p>Generate your API key in <strong>Settings → Developer → API Keys</strong>. Secret keys are shown only once — store them securely.</p>
+<h2 id="base-url">Base URL</h2>
+<div class="code-block">
+  <div class="code-block-header"><span>Base URL</span></div>
+  <pre>https://api.controlshiftai.com/v1</pre>
+</div>
+<h2 id="rate-limits">Rate limits</h2>
+<table class="doc-table">
+  <tr><th>Plan</th><th>Requests / minute</th><th>Requests / day</th></tr>
+  <tr><td>Starter</td><td>60</td><td>10,000</td></tr>
+  <tr><td>Professional</td><td>300</td><td>100,000</td></tr>
+  <tr><td>Enterprise</td><td>Custom</td><td>Unlimited</td></tr>
+</table>
+<p>Rate limit headers are included in every response: <code>X-RateLimit-Limit</code>, <code>X-RateLimit-Remaining</code>, <code>X-RateLimit-Reset</code>.</p>
+<h2 id="errors">Error codes</h2>
+<table class="doc-table">
+  <tr><th>Code</th><th>Meaning</th></tr>
+  <tr><td><code>400</code></td><td>Bad Request — check your request body</td></tr>
+  <tr><td><code>401</code></td><td>Unauthorized — invalid or missing API key</td></tr>
+  <tr><td><code>403</code></td><td>Forbidden — your plan doesn't include this endpoint</td></tr>
+  <tr><td><code>404</code></td><td>Not Found — resource doesn't exist</td></tr>
+  <tr><td><code>429</code></td><td>Rate Limited — slow down requests</td></tr>
+  <tr><td><code>500</code></td><td>Internal Server Error — retry with exponential backoff</td></tr>
+</table>
+<div class="code-block">
+  <div class="code-block-header"><span>Example: list conversations</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+  <pre>curl https://api.controlshiftai.com/v1/conversations \\
+  -H <span class="token-str">"Authorization: Bearer csai_sk_live_xxx"</span> \\
+  -G -d <span class="token-str">"agent_id=ag_abc123"</span> \\
+  -d <span class="token-str">"limit=20"</span></pre>
+</div>
+<div class="code-block">
+  <div class="code-block-header"><span>Response</span></div>
+  <pre>{
+  <span class="token-key">"data"</span>: [
+    {
+      <span class="token-key">"id"</span>: <span class="token-str">"conv_abc123"</span>,
+      <span class="token-key">"agent_id"</span>: <span class="token-str">"ag_abc123"</span>,
+      <span class="token-key">"channel"</span>: <span class="token-str">"chat"</span>,
+      <span class="token-key">"status"</span>: <span class="token-str">"completed"</span>,
+      <span class="token-key">"lead_score"</span>: <span class="token-num">87</span>,
+      <span class="token-key">"created_at"</span>: <span class="token-str">"2026-06-11T10:23:44Z"</span>
+    }
+  ],
+  <span class="token-key">"has_more"</span>: true,
+  <span class="token-key">"next_cursor"</span>: <span class="token-str">"cur_xyz789"</span>
+}</pre>
+</div>`
+  },
+
+  // ── CHANGELOG ────────────────────────────────────────
+  "changelog": {
+    tab: "changelog", title: "Changelog", breadcrumb: [],
+    toc: ["v1-0","v0-9"],
+    prev: { id:"api-intro", label:"API Reference" }, next: null,
+    content: `
+<h1>Changelog</h1>
+<p>All notable changes to the CtrlShiftAI platform, documented in reverse chronological order.</p>
+<h2 id="v1-0">v1.0 — June 2026</h2>
+<div class="callout success">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 15.01 9 12.01"></polyline></svg>
+  <p><strong>General availability.</strong> CtrlShiftAI 1.0 is live.</p>
+</div>
+<ul>
+  <li>🎉 <strong>AI Avatar Agent</strong> — new agent type with lifelike video presence</li>
+  <li>⚡ <strong>Yearly billing</strong> — 20% saving on all plans with annual subscription</li>
+  <li>🔒 <strong>SOC 2 readiness</strong> — security audit commenced, report available to Enterprise on request</li>
+  <li>📊 <strong>Revenue analytics v2</strong> — redesigned dashboard with per-agent attribution</li>
+  <li>🌐 <strong>WhatsApp channel</strong> — Chat Agents can now be deployed on WhatsApp Business</li>
+  <li>🤝 <strong>Partner program</strong> — Referral and Reseller tiers launched</li>
+</ul>
+<h2 id="v0-9">v0.9 — April 2026</h2>
+<ul>
+  <li>📞 <strong>Voice Agent outbound campaigns</strong> — schedule and run AI-driven outbound call lists</li>
+  <li>🧠 <strong>Knowledge base auto-sync</strong> — URL sources re-indexed every 24 hours</li>
+  <li>🔗 <strong>Stripe integration</strong> — take payments mid-conversation in Chat Agents</li>
+  <li>🌍 <strong>Multi-language support</strong> — Chat Agents now auto-detect and respond in 28 languages</li>
+  <li>🐛 Fixed: Call recordings occasionally missing from CRM on high-volume days</li>
+  <li>🐛 Fixed: Flow builder canvas losing node positions on mobile Safari</li>
+</ul>`
+  },
+};
+
+// ── Sidebar definitions per tab ──────────────────────────
+const SIDEBARS = {
+  overview: [
+    { label:"Introduction", id:"intro" },
+    { label:"Quick Start", id:"quick-start" },
+  ],
+  voice: [
+    { group: "Voice Agent", items:[
+      { label:"Introduction", id:"va-intro" },
+      { label:"Getting Started", id:"va-getting-started" },
+      { label:"Creating an Agent", id:"va-create" },
+    ]},
+  ],
+  chat: [
+    { group: "Chat Agent", items:[
+      { label:"Introduction", id:"cb-intro" },
+      { label:"Getting Started", id:"cb-getting-started" },
+      { label:"Building Flows", id:"cb-build-flows" },
+      { label:"Configuration Guide", id:"cb-config" },
+      { label:"Best Practices", id:"cb-best-practices" },
+    ]},
+  ],
+  avatar: [
+    { label:"Avatar Agent", id:"va-intro", note:"(Full docs coming soon)" },
+  ],
+  api: [
+    { label:"API Reference", id:"api-intro" },
+  ],
+  changelog: [
+    { label:"Changelog", id:"changelog" },
+  ],
+};
+
+let currentTab = "overview";
+let currentPage = "intro";
+
+function switchTab(tab, btn) {
+  currentTab = tab;
+  document.querySelectorAll(".docs-top-tab").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  const sidebar = SIDEBARS[tab];
+  const firstPage = sidebar[0]?.id || sidebar[0]?.items?.[0]?.id;
+  if (firstPage) loadPage(firstPage);
+  renderSidebar();
+}
+
+function renderSidebar() {
+  const sb = document.getElementById("sidebar-content");
+  const sidebar = SIDEBARS[currentTab];
+  let html = "";
+  sidebar.forEach(item => {
+    if (item.group) {
+      html += `<div class="sidebar-group-toggle open" onclick="toggleGroup(this)">
+        <span>${item.group}</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
+      </div>
+      <div class="sidebar-group-items">`;
+      item.items.forEach(sub => {
+        html += `<div class="sidebar-item sub${sub.id===currentPage?' active':''}" onclick="loadPage('${sub.id}')">${sub.label}</div>`;
+      });
+      html += `</div>`;
+    } else {
+      html += `<div class="sidebar-item${item.id===currentPage?' active':''}" onclick="loadPage('${item.id}')">${item.label}${item.note?`<span style="font-size:11px;color:var(--faint);margin-left:4px">${item.note}</span>`:''}</div>`;
+    }
+  });
+  sb.innerHTML = html;
+}
+
+function toggleGroup(el) {
+  el.classList.toggle("open");
+  const items = el.nextElementSibling;
+  items.classList.toggle("closed");
+}
+
+function loadPage(id) {
+  const page = PAGES[id];
+  if (!page) return;
+  currentPage = id;
+
+  // Switch tab if needed
+  if (page.tab !== currentTab) {
+    currentTab = page.tab;
+    document.querySelectorAll(".docs-top-tab").forEach(b => {
+      b.classList.toggle("active", b.getAttribute("data-tab") === currentTab);
+    });
+  }
+  renderSidebar();
+
+  // Render breadcrumb + content
+  const bc = (page.breadcrumb||[]).map(b=>`<a href="#">${b}</a><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>`).join("") + `<span>${page.title}</span>`;
+
+  // Page nav buttons
+  let nav = `<div class="docs-page-nav">`;
+  nav += page.prev ? `<a class="page-nav-btn" onclick="loadPage('${page.prev.id}')"><span>← Previous</span><strong>${page.prev.label}</strong></a>` : `<div></div>`;
+  nav += page.next ? `<a class="page-nav-btn next" onclick="loadPage('${page.next.id}')"><span>Next →</span><strong>${page.next.label}</strong></a>` : `<div></div>`;
+  nav += `</div>`;
+
+  const helpful = `<div class="docs-helpful"><span>Was this page helpful?</span><button class="helpful-btn" onclick="vote(this,'yes')">👍 Yes</button><button class="helpful-btn" onclick="vote(this,'no')">👎 No</button></div>`;
+
+  document.getElementById("docs-content").innerHTML =
+    `<div class="docs-breadcrumb">${bc}</div>` +
+    page.content + nav + helpful;
+
+  // Render TOC
+  renderToc(page.toc || [], page.content);
+
+  // Scroll to top
+  document.querySelector(".docs-main").scrollTop = 0;
+  window.scrollTo(0,0);
+}
+
+function renderToc(ids, html) {
+  const toc = document.getElementById("docs-toc");
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(html, "text/html");
+  const headings = [...doc.querySelectorAll("h2,h3")];
+  let out = `<div class="toc-label">On this page</div>`;
+  headings.forEach(h => {
+    const isH3 = h.tagName === "H3";
+    const id = h.id || h.textContent.toLowerCase().replace(/\s+/g,"-").replace(/[^a-z0-9-]/g,"");
+    out += `<a class="toc-item${isH3?' sub':''}" href="#${id}" onclick="scrollToId('${id}',event)">${h.textContent}</a>`;
+  });
+  toc.innerHTML = out;
+
+  // Observe headings for active state
+  setTimeout(() => {
+    const items = toc.querySelectorAll(".toc-item");
+    const anchors = [...document.querySelectorAll(".docs-content h2, .docs-content h3")];
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          items.forEach(i => i.classList.remove("active"));
+          const match = toc.querySelector(`[href="#${entry.target.id}"]`);
+          if (match) match.classList.add("active");
+        }
+      });
+    }, { rootMargin: "-20% 0px -75% 0px" });
+    anchors.forEach(a => io.observe(a));
+  }, 100);
+}
+
+function scrollToId(id, e) {
+  e.preventDefault();
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior:"smooth", block:"start" });
+}
+
+function vote(btn, val) {
+  btn.closest(".docs-helpful").querySelectorAll(".helpful-btn").forEach(b => b.classList.remove("voted"));
+  btn.classList.add("voted");
+  btn.textContent = val === "yes" ? "👍 Thanks!" : "👎 Noted";
+}
+
+function copyCode(btn) {
+  const pre = btn.closest(".code-block").querySelector("pre");
+  navigator.clipboard.writeText(pre.innerText || pre.textContent).then(() => {
+    const orig = btn.textContent;
+    btn.textContent = "Copied!";
+    setTimeout(() => btn.textContent = orig, 1800);
+  });
+}
+
+// Search
+const SEARCH_INDEX = Object.entries(PAGES).map(([id, p]) => ({
+  id, label: p.title,
+  breadcrumb: p.breadcrumb.concat(p.title).join(" → ")
+}));
+
+function openSearch() {
+  document.getElementById("search-bg").classList.add("open");
+  setTimeout(() => document.getElementById("search-input").focus(), 50);
+  filterSearch("");
+}
+function closeSearch() {
+  document.getElementById("search-bg").classList.remove("open");
+  document.getElementById("search-input").value = "";
+}
+function filterSearch(q) {
+  const res = document.getElementById("search-results");
+  const items = q ? SEARCH_INDEX.filter(i => i.label.toLowerCase().includes(q.toLowerCase()) || i.breadcrumb.toLowerCase().includes(q.toLowerCase())) : SEARCH_INDEX.slice(0,8);
+  res.innerHTML = items.map(i =>
+    `<div class="search-result-item" onclick="loadPage('${i.id}');closeSearch()">
+      <svg class="sr-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+      <div><div style="font-weight:600;color:var(--ink)">${i.label}</div><div style="font-size:12px;color:var(--faint)">${i.breadcrumb}</div></div>
+    </div>`
+  ).join("");
+}
+
+function toggleSidebar() {
+  document.getElementById("docs-sidebar").classList.toggle("open");
+}
+
+// Keyboard shortcuts
+document.addEventListener("keydown", e => {
+  if ((e.metaKey || e.ctrlKey) && e.key === "k") { e.preventDefault(); openSearch(); }
+  if (e.key === "Escape") closeSearch();
+});
+
+// Init
+loadPage("intro");
+</script>
+</body>
+</html>
